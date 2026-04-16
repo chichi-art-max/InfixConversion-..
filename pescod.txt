@@ -1,0 +1,27 @@
+Infix to Postfix:
+function infixToPostfix(expression):
+ create empty stack
+ create empty result
+ for each character ch in expression:
+ if ch is operand:
+ add ch to result
+ else if ch is '(':
+ push to stack
+ else if ch is ')':
+ while stack top is not '(':
+ pop and add to result
+ pop '('
+ else if ch is operator:
+ while stack not empty AND precedence(ch) <= precedence(top):
+ pop and add to result
+ push ch
+ while stack not empty:
+ pop and add to result
+ return result
+Infix to Prefix:
+function infixToPrefix(expression):
+ reverse expression
+ replace '(' with ')' and vice versa
+ postfix = infixToPostfix(expression)
+ reverse postfix
+ return prefix
